@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101116">
+<title>MAHMOUD DOWN</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #101116;
+  color: #fff;
+  min-height: 100vh;
+}
+
+header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #252630;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #ff4545;
+}
+
+.tag {
+  color: #aaa;
+  font-size: 12px;
+}
+
+main {
+  max-width: 650px;
+  margin: 75px auto;
+  padding: 20px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.hero h1 {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #ff4545;
+}
+
+.hero p {
+  color: #aaa;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.card {
+  background: #191a22;
+  border: 1px solid #292b36;
+  border-radius: 18px;
+  padding: 25px;
+}
+
+.platforms {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.platform {
+  flex: 1;
+  padding: 14px;
+  background: #22232d;
+  border: 1px solid #333542;
+  border-radius: 12px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 15px;
+  transition: .2s;
+}
+
+.platform.active {
+  border-color: #ff4545;
+  background: #332027;
+  color: #ff6666;
+}
+
+label {
+  display: block;
+  margin: 18px 0 10px;
+  font-size: 14px;
+  color: #ddd;
+}
+
+input, select {
+  width: 100%;
+  padding: 16px;
+  background: #101116;
+  border: 1px solid #343642;
+  border-radius: 10px;
+  color: #fff;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus, select:focus {
+  border-color: #ff4545;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+button.analyze {
+  width: 100%;
+  padding: 16px;
+  margin-top: 25px;
+  background: #ff4545;
+  color: white;
+  border: none;
+  border-radius: 11px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button.analyze:hover {
+  background: #e63232;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+#result {
+  display: none;
+  margin-top: 20px;
+  padding: 16px;
+  background: #252630;
+  border-radius: 12px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.notice {
+  margin-top: 20px;
+  color: #999;
+  font-size: 12px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  padding: 25px;
+  border-top: 1px solid #252630;
+  font-size: 12px;
+}
+
+@media(max-width: 480px) {
+  main {
+    margin: 40px auto;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MAHMOUD <span>DOWN</span></div>
+  <div class="tag">VIDEO TOOLS</div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <h1>حمّل محتواك <span>بسهولة</span></h1>
+    <p>
+      أدوات بسيطة للتعامل مع روابط الفيديوهات
+      من YouTube و Facebook.
+    </p>
+  </section>
+
+  <section class="card">
+
+    <div class="platforms">
+      <button class="platform active"
+        onclick="choosePlatform('youtube',this)">
+        ▶ YouTube
+      </button>
+
+      <button class="platform"
+        onclick="choosePlatform('facebook',this)">
+        f Facebook
+      </button>
+    </div>
+
+    <label for="videoUrl">رابط الفيديو</label>
+
+    <input
+      type="url"
+      id="videoUrl"
+      placeholder="الصق رابط الفيديو هنا..."
+      dir="ltr"
+    >
+
+    <div class="options">
+
+      <div>
+        <label for="format">صيغة المحتوى</label>
+        <select id="format">
+          <option value="mp4">MP4 - فيديو</option>
+          <option value="mp3">MP3 - صوت</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="quality">الجودة المطلوبة</label>
+        <select id="quality">
+          <option value="best">أفضل جودة متاحة</option>
+          <option value="1080">1080p</option>
+          <option value="720">720p</option>
+          <option value="480">480p</option>
+          <option value="360">360p</option>
+        </select>
+      </div>
+
+    </div>
+
+    <button class="analyze" onclick="analyzeVideo()">
+      تحليل الرابط
+    </button>
+
+    <div id="result"></div>
+
+    <div class="notice">
+      استخدم الخدمة فقط مع المحتوى الذي تملكه
+      أو لديك إذن بتنزيله. تخضع إمكانية التنزيل
+      لشروط المنصة وحقوق أصحاب المحتوى.
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  © 2026 MAHMOUD DOWN - All Rights Reserved
+</footer>
+
+<script>
+let selectedPlatform = "youtube";
+
+function choosePlatform(platform, button) {
+  selectedPlatform = platform;
+
+  document.querySelectorAll(".platform")
+    .forEach(btn => btn.classList.remove("active"));
+
+  button.classList.add("active");
+
+  document.getElementById("videoUrl").placeholder =
+    platform === "youtube"
+      ? "الصق رابط YouTube هنا..."
+      : "الصق رابط Facebook هنا...";
+
+  document.getElementById("result").style.display = "none";
+}
+
+function analyzeVideo() {
+  const url = document.getElementById("videoUrl").value.trim();
+  const format = document.getElementById("format").value;
+  const quality = document.getElementById("quality").value;
+  const result = document.getElementById("result");
+
+  result.style.display = "block";
+
+  if (!url) {
+    result.innerHTML = "⚠️ من فضلك أدخل رابط الفيديو أولاً.";
+    return;
+  }
+
+  let parsed;
+
+  try {
+    parsed = new URL(url);
+  } catch {
+    result.innerHTML = "❌ الرابط غير صالح.";
+    return;
+  }
+
+  const host = parsed.hostname.toLowerCase()
+    .replace(/^www\./, "");
+
+  const youtubeHosts = [
+    "youtube.com",
+    "m.youtube.com",
+    "youtu.be"
+  ];
+
+  const facebookHosts = [
+    "facebook.com",
+    "m.facebook.com",
+    "fb.watch"
+  ];
+
+  const valid =
+    selectedPlatform === "youtube"
+      ? youtubeHosts.includes(host) ||
+        host.endsWith(".youtube.com")
+      : facebookHosts.includes(host) ||
+        host.endsWith(".facebook.com");
+
+  if (!valid) {
+    result.innerHTML =
+      "❌ الرابط لا يبدو تابعاً للمنصة المختارة.";
+    return;
+  }
+
+  result.innerHTML = `
+    <div>✅ تم التعرف على رابط المنصة بنجاح.</div>
+    <div>المنصة: ${selectedPlatform === "youtube" ? "YouTube" : "Facebook"}</div>
+    <div>الصيغة المختارة: ${format.toUpperCase()}</div>
+    <div>الجودة المختارة: ${quality}</div>
+    <br>
+    <div>ℹ️ هذه نسخة الواجهة التجريبية. لم يتم ربط محرك تنزيل بعد.</div>
+    <div>يمكنك استخدام أدوات التنزيل الرسمية للمحتوى الذي تملكه أو لديك إذن بتنزيله.</div>
+  `;
+}
+</script>
+
+</body>
+</html>
